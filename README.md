@@ -1,8 +1,9 @@
 # CMS Sekolahku v3.2.0
 
+Rilis repo GitHub: **[v2.0.0](https://github.com/lukman48/cms-sekolahku/releases/tag/v2.0.0)** (30 Des 2026) — paket CMS Sekolahku v3.2.0 dengan CodeIgniter 4.7.6.
 Website sekolah berbasis **CodeIgniter 4.7.6** + **MySQL/MariaDB**.
 Panduan asli: `PANDUAN_INSTALASI.pdf`, `PANDUAN_PENGGUNA.pdf`, `PANDUAN_UPGRADE.pdf`, `CATATAN_UPDATE.pdf`.
-Versi Markdown: `CHANGELOG.md` (riwayat v3.2.0) dan README ini.
+Versi Markdown: `CHANGELOG.md` (riwayat rilis repo v2.0.0, versi aplikasi v3.2.0, dan v1.0.0) dan README ini.
 
 ## Prasyarat
 
@@ -75,7 +76,62 @@ Detail konfigurasi dan troubleshooting ada di [`docker/README.md`](docker/README
    data (footer links, tema default) yang dibutuhkan versi ini.
 6. **Hak akses** — `writable/` dan `writable/uploads/` → `775` (bukan `777`).
 
-## Manajemen tema (paket .zip)
+## Tema
+
+Paket ini membawa 23 tema publik. Semuanya sudah terpasang di `app/Views/themes/<nama>/`
+dan `public/themes/<nama>/`, sekaligus tersedia sebagai paket `.zip` siap pasang di
+[`example-themes/`](example-themes/) (lihat [`example-themes/README.md`](example-themes/README.md)).
+
+### Daftar tema
+
+**Tema CMS Sekolahku (5)**
+
+| Paket | Nama | Gaya |
+|---|---|---|
+| `pelita.zip` | Pelita | Indigo/coral/cyan, navbar mengambang, hero doodle, kartu program warna solid, langkah SPMB, galeri event — **tema aktif default** |
+| `cendekia.zip` | Cendekia | Teal & gold, gaya Educeet, nuansa pendidikan modern |
+| `nusantara.zip` | Nusantara | Navy–merah; juga menjadi fallback view untuk tema lain |
+| `cakrawala.zip` | Cakrawala | Biru–kuning |
+| `lentera.zip` | Lentera | Hijau–kuning |
+
+**Tema bergaya Colorlib (18)**
+
+| Paket | Nama | Gaya |
+|---|---|---|
+| `academics.zip` | Academics | Kampus/kursus online, 30+ halaman |
+| `academix.zip` | Academix | Katalog program dan direktori fakultas |
+| `briny.zip` | Briny | Sekolah diving/water sports, light & dark mode |
+| `divi.zip` | Divi | Bergaya Divi (WordPress visual builder) |
+| `ecademy.zip` | eCademy | LMS penuh (kursus, WooCommerce) |
+| `educan.zip` | Educan | Situs pelatihan kecil + halaman shop |
+| `edulearn.zip` | Edulearn Education | Multi-homepage, multi-header, multi-halaman |
+| `jevelin.zip` | Jevelin | Bergaya Jevelin (WordPress, SEO-ready) |
+| `kids-pro.zip` | Kids Pro | TK & SD, parallax, ikon, penuh warna |
+| `kingster.zip` | Kingster | Universitas & kampus, 50+ halaman contoh |
+| `learnhub.zip` | LearnHub | Marketing kursus: rating, sertifikat, pricing |
+| `little-ones.zip` | Little Ones | One-page daycare, 4 preset warna |
+| `maxcoach.zip` | MaxCoach | Kelas live, Zoom, kuis, pembayaran |
+| `pallikoodam.zip` | Pallikoodam | Kursus + tutor + kalender |
+| `shiksha.zip` | Shiksha | Halaman login, slider, newsletter footer |
+| `smart.zip` | Smart | UI dashboard administrasi sekolah |
+| `turitor.zip` | Turitor | Ramah pemula, siap LMS, komunitas |
+| `udema.zip` | UDEMA | Katalog kursus + keranjang/checkout |
+
+### Cara memakai tema
+
+1. **Aktifkan tema bawaan** — login admin → **Admin → Settings → Tema Tampilan** →
+   pilih tema dari daftar (`pelita`, `cendekia`, `nusantara`, `cakrawala`, `lentera`,
+   atau tema Colorlib yang sudah terpasang) → Simpan.
+2. **Pasang dari paket contoh** — semua tema di `example-themes/` sudah terpasang di
+   rilis ini, jadi unggah ulang slug yang sama akan ditolak. Paket ini dipakai untuk
+   instalasi lain (mis. hasil upgrade) atau memulihkan tema yang dihapus:
+   login sebagai `superadmin` → **Admin → Tema** → **Install Tema** → pilih `.zip`
+   dari `example-themes/` → **Pasang** → aktifkan di **Admin → Settings → Tema Tampilan**.
+3. **Buat tema sendiri** — siapkan folder bertema `views/` (wajib `theme.json` + minimal
+   satu view `.php`) dan opsional `public/`, zip, lalu pasang lewat **Admin → Tema**.
+   Detail struktur paket ada di bawah.
+
+### Manajemen tema (paket .zip)
 
 Tema bisa dipasang dan dihapus dari **Admin → Tema** (menu Sistem, hanya untuk
 `superadmin`) tanpa membuka File Manager/cPanel.

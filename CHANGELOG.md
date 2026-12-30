@@ -4,7 +4,13 @@ Semua perubahan penting pada **CMS Sekolahku** dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 Versi Markdown dari `CATATAN_UPDATE.pdf` (catatan rilis untuk pengguna non-IT).
 
-## [Unreleased]
+Nomor versi rilis repo GitHub berbeda dengan nomor versi aplikasi:
+**v2.0.0** (rilis repo) memuat **CMS Sekolahku 3.2.0** dengan CodeIgniter 4.7.6.
+**v1.0.0** adalah rilis repo pertama yang masih memakai CodeIgniter 3.
+
+## [v2.0.0] - 2026-12-30
+
+Rilis repo: paket **CMS Sekolahku 3.2.0** + **CodeIgniter 4.7.6**, migrasi penuh dari CodeIgniter 3.
 
 ### Ditambahkan
 - **Docker Compose siap pakai** (`docker/compose.yml`, `docker/Dockerfile`,
@@ -13,6 +19,8 @@ Versi Markdown dari `CATATAN_UPDATE.pdf` (catatan rilis untuk pengguna non-IT).
   `sekolahku_db.sql` diimpor otomatis pada inisialisasi volume pertama, konfigurasi
   aplikasi lewat env (kredensial DB, `app.baseURL`, `encryption.key`, `CI_ENVIRONMENT`),
   tanpa bind-mount kode sehingga perilaku sama di semua mesin.
+- **Tema contoh siap pasang** di `example-themes/` — 23 paket `.zip` (5 tema CMS Sekolahku
+  + 18 tema Colorlib) yang dapat diunggah lewat Admin → Tema.
 - **Manajemen tema lewat paket .zip** — halaman **Admin → Tema** (khusus `superadmin`)
   untuk memasang dan menghapus tema tanpa File Manager: unggah `.zip` berisi `views/`
   (dengan `theme.json`) dan `public/`, validasi struktur + nama tema, ekstraksi ke
@@ -22,18 +30,19 @@ Versi Markdown dari `CATATAN_UPDATE.pdf` (catatan rilis untuk pengguna non-IT).
 - **18 tema publik baru** mengikuti "18 Best School Website Templates 2026"
   (Colorlib): `divi`, `jevelin`, `pallikoodam`, `maxcoach`, `ecademy`, `kingster`,
   `turitor`, `briny`, `academix`, `learnhub`, `edulearn`, `shiksha`, `udema`,
-  `kids-pro`, `little-ones`, `educan`, `academics`, `smart`. Dihasilkan oleh
-  `tools/themes/generate-themes.py` (basis CSS tema `nusantara` + layer override
-  per tema); tiap tema punya `theme.json`, layout, `pages/home.php`, dan CSS
-  sendiri — halaman lain diwarisi `nusantara` lewat fallback `theme_view()`.
-- **`tools/themes/serve.sh`** — satu server pratinjau per tema (port 8200+)
-  agar 18 tema bisa dibandingkan barengan: `start [slug…] | stop | status`.
-  Tema per proses dipilih lewat env `CMS_THEME`; router `public/preview.php`
-  membuat baseURL & asset mengikuti host:port proses itu.
+  `kids-pro`, `little-ones`, `educan`, `academics`, `smart`. Basis CSS tema `nusantara`
+  + layer override per tema; tiap tema punya `theme.json`, layout, `pages/home.php`,
+  dan CSS sendiri — halaman lain diwarisi `nusantara` lewat fallback `theme_view()`.
+- **Tema CMS Sekolahku `pelita` dan `cendekia`** — dua tema tambahan lengkap
+  (multi-halaman), di samping `nusantara`, `cakrawala`, dan `lentera`.
 - **Helper `initials()`** di `theme_helper.php` — inisial nama untuk avatar
   fallback kartu guru/tutor di view home tema baru.
 
 ### Diubah
+- **Migrasi penuh ke CodeIgniter 4.7.6** — struktur aplikasi pindah ke `app/`,
+  `public/`, `writable/`; `composer.json` PHP `^8.5` dengan `vendor/` hasil
+  `composer install --no-dev --optimize-autoloader` ikut di-commit; dokumen
+  `README.md` dan `CHANGELOG.md` disusun ulang untuk paket ini.
 - **Config cache dimatikan** (`app/Config/Optimize.php`: `configCacheEnabled = false`)
   — file cache config satu-bejana membuat baseURL & setting membeku di nilai
   proses pertama dan 18 server pratinjau saling menimpa; nyalakan lagi lewat
@@ -50,6 +59,14 @@ Versi Markdown dari `CATATAN_UPDATE.pdf` (catatan rilis untuk pengguna non-IT).
   Awesome tetap dimuat untuk itu). CSS kustom `.table-crud` dan pager `.np-btn`
   dipertahankan, kini memakai variabel `--tblr-*`. CSP: `font-src` menambahkan
   cdn.jsdelivr.net (webfont Tabler Icons).
+- **Folder `tools/` dikeluarkan dari repo** — skrip generator/pratinjau tema internal
+  tidak lagi dilacak git dan diabaikan lewat `.gitignore`; hasilnya dibagikan
+  sebagai paket siap pasang di `example-themes/`.
+
+### Dihapus
+- Struktur CodeIgniter 3 (`application/`, `system/`, `assets/`, `views/`, `install/`,
+  `db/`, `index.php`, `Dockerfile`/`docker-compose.yml` lama) beserta
+  `CHANGELOG_CI_3.1.13.md`, `DATABASE_UPGRADE.sql`, `db_cms_sekolahku.sql`, dan `PANDUAN.txt`.
 
 ### Security
 - **Content-Security-Policy + header keamanan standar** dikirim pada semua respons HTML
@@ -73,6 +90,8 @@ Versi Markdown dari `CATATAN_UPDATE.pdf` (catatan rilis untuk pengguna non-IT).
   unggahan. Untuk nginx, aturan `deny all` harus ditambahkan manual di konfigurasi server.
 
 ## [v3.2.0] - 2026-10-13
+
+Versi aplikasi CMS Sekolahku yang termuat dalam rilis repo v2.0.0.
 
 ### Ditambahkan
 - **Sistem multi-tema** untuk tampilan website: tiga tema bawaan — Nusantara (navy-merah,
@@ -123,3 +142,30 @@ Versi Markdown dari `CATATAN_UPDATE.pdf` (catatan rilis untuk pengguna non-IT).
   disinkronkan ke seluruh form lewat `window.syncCsrf()`, JSON-LD berita memakai
   `JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT`, throttle 5 pesan/10 menit pada
   form kontak, `is_dangerous_url()` menjadi aturan tunggal untuk URL menu berbahaya.
+
+## [v1.0.0] - 2026-05-22
+
+Rilis repo pertama: CMS Sekolahku berbasis CodeIgniter 3 + MariaDB/MySQL.
+
+### Infrastruktur
+- Docker environment: PHP 7.4 Apache + MariaDB 10.5
+- Healthcheck dan inisialisasi database otomatis
+- Perbaikan session database (PRIMARY KEY + utf8 charset)
+
+### Modul Presensi & Agenda Mengajar
+- Presensi siswa (Hadir, Tidak Hadir, Sakit, Izin), batch input per kelas
+- Agenda mengajar guru
+- Cetak rekap presensi (PDF via TCPDF)
+- Siswa dapat melihat riwayat presensi sendiri
+
+### PPDB / PMB
+- Master gedung, ruang ujian, mata pelajaran ujian
+- Jadwal ujian tes tulis, ruang peserta ujian dengan nomor kursi
+- Cetak kartu ujian (PDF via TCPDF)
+- Master mata pelajaran nilai rapor dan input nilai rapor calon siswa baru
+- Sidebar menu baru untuk semua modul
+
+### Diperbaiki
+- LEFT JOIN order pada `M_exam_participants`
+- Kompatibilitas utf8mb3 untuk MariaDB 10.5
+- Kerusakan identifier single-quote pada SQL dump

@@ -28,7 +28,8 @@ writable/debugbar/*.json
 # Build & artefak lokal
 /build/
 /themes/
-*.zip
+/tools/
+/*.zip
 node_modules/
 
 # User uploads diatur oleh public/uploads/.gitignore
