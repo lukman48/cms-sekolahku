@@ -1,8 +1,10 @@
 .git
-.gitignore
-.idea
-*.md
-*.sql
-*.txt
-system.backup.*
+.env
+docker/.env
 vendor
+node_modules
+writable
+build
+themes
+*.zip
+*.pdf

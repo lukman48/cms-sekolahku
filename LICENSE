@@ -1,23 +1,22 @@
-# SYARAT DAN KETENTUAN
+The MIT License (MIT)
 
-CMS ini bersifat open source, pengguna diperkenankan untuk menyebarluaskan, menggunakan, maupun memodifikasinya.
+Copyright (c) 2014-2019 British Columbia Institute of Technology
+Copyright (c) 2019-present CodeIgniter Foundation
 
-Tidak diperkenankan memperjualbelikan CMS ini tanpa seizin dari Pengembang CMS Sekolahku.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Tidak diperkenankan membuat Aplikasi turunan dari CMS ini dengan nama baru.
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
-Tidak diperkenankan menghapus kode sumber aplikasi yang berada di bagian footer CMS.
-
-Tidak diperkenankan menyertakan link komersil seperti Layanan Hosting maupun domain yang menguntungkan sepihak.
-
-CMS Sekolahku disediakan "sebagaimana adanya", tanpa jaminan apa pun, baik tersurat maupun tersirat, sehingga pengguna bertanggung jawab penuh atas semua tindakan dan konsekuensi yang timbul dari penggunaan CMS ini.
-
----
-
-**Copyright (c) 2014-2023 Anton Sofyan**
-
-**Kontributor:**
-- Anton Sofyan
-  - Email : 4ntonsofyan@gmail.com
-  - Whatsapp : 0857 5988 8922
-  - Facebook : Anton Sofyan
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

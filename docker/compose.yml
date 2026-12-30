@@ -1,0 +1,46 @@
+name: cms-sekolahku
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cms-sekolahku-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in docker/.env}
+      MYSQL_DATABASE: sekolahku_db
+    ports:
+      - "${MYSQL_PORT:-3311}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # Diimpor otomatis saat volume database masih kosong (inisialisasi pertama).
+      - ../sekolahku_db.sql:/docker-entrypoint-initdb.d/01-sekolahku_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: cms-sekolahku-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      CI_ENVIRONMENT: ${CI_ENVIRONMENT:-production}
+      app_baseURL: ${APP_BASE_URL:-http://localhost:8099/}
+      database_default_hostname: mysql
+      database_default_database: sekolahku_db
+      database_default_username: root
+      database_default_password: ${MYSQL_ROOT_PASSWORD}
+      database_default_port: "3306"
+      encryption_key: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY in docker/.env}
+    ports:
+      - "${APP_PORT:-8099}:80"
+
+volumes:
+  mysql-data:
